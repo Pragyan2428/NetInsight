@@ -1,10 +1,21 @@
-# 🛡️ NetInsight — Network Anomaly & Intrusion Analytics Dashboard
+<!-- Animated Header -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:0F2027,50:203A43,100:2C5364&text=🛡️%20NetInsight&fontColor=ffffff&fontSize=58&animation=fadeIn&fontAlignY=38&desc=Network%20Anomaly%20%26%20Intrusion%20Analytics%20Dashboard&descAlignY=60"/>
+</p>
 
-![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=node.js)
-![Express](https://img.shields.io/badge/Framework-Express.js-black?style=for-the-badge&logo=express)
-![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-orange?style=for-the-badge)
-![EDA](https://img.shields.io/badge/Focus-EDA%20Only-lightgrey?style=for-the-badge)
-![Security Analytics](https://img.shields.io/badge/Sector-Security%20Operations-red?style=for-the-badge)
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=900&lines=Network+Anomaly+%26+Intrusion+Analytics;Interactive+Security+Dashboard;Full-Stack+Web+Application;HTML+%7C+CSS+%7C+JavaScript+%7C+Node.js;Exploratory+Data+Analysis+(EDA);Smooth+Animations+%26+Parallax+Scrolling"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=node.js"/>
+  <img src="https://img.shields.io/badge/Framework-Express.js-black?style=for-the-badge&logo=express"/>
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Focus-Network%20Analytics-red?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/EDA-Without%20Machine%20Learning-blue?style=for-the-badge"/>
+</p>
+
+---
 
 ## 📌 Project Overview
 
@@ -30,6 +41,47 @@ SOC teams often work with raw, messy network log data that is hard to interpret 
 * No documented understanding of data limitations before analysis
 
 NetInsight addresses this by turning raw network log datasets into a clean, explorable, and reproducible analytics workflow.
+
+---
+
+## 🚀 Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js,nodejs,express,mysql,git,github,vscode"/>
+</p>
+
+| Layer                | Tools Used                          |
+| --------------------- | ------------------------------------ |
+| Backend               | Node.js, Express.js                  |
+| Frontend              | HTML, CSS, JavaScript                |
+| Visualization         | Chart.js                             |
+| File Handling         | CSV upload & parsing (backend)       |
+| Data Format           | CSV                                  |
+| Deployment Support     | Node-based hosting (Render/Railway)  |
+
+---
+
+## 🎨 UI Highlights
+
+✨ Modern Responsive Dashboard
+🌊 Smooth Parallax Scrolling
+🎬 CSS Animations & Scroll Reveal
+📊 Interactive Chart.js Visualizations
+📈 Animated KPI Counters
+💎 Glassmorphism UI Components
+🌙 Dark Theme Design
+⚡ Smooth Hover & Transition Effects
+📱 Mobile Friendly Layout
+
+---
+
+## 📷 Dashboard Preview
+
+> Replace these with your project screenshots after development.
+
+<p align="center">
+  <img src="assets/dashboard-preview.gif" width="900"/>
+</p>
 
 ---
 
@@ -86,19 +138,6 @@ NetInsight addresses this by turning raw network log datasets into a clean, expl
 
 ---
 
-## 🛠️ Tech Stack
-
-| Layer                | Tools Used                     |
-| --------------------- | ------------------------------ |
-| Backend               | Node.js, Express.js            |
-| Frontend              | HTML, CSS, JavaScript          |
-| Visualization         | JavaScript Charting Library    |
-| File Handling         | CSV upload & parsing (backend) |
-| Data Format           | CSV                            |
-| Deployment Support     | Node-based hosting (Render/Railway) |
-
----
-
 ## 📁 Project Structure
 
 ```bash
@@ -125,25 +164,29 @@ NetInsight/
 │   └── js/
 │       └── dashboard.js
 │
+├── assets/
+│   └── dashboard-preview.gif
+│
 ├── package.json
 └── README.md
 ```
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ System Workflow
 
 ```mermaid
-flowchart TD
-    A[Raw Network Log CSV] --> B[Express.js Upload API]
-    B --> C[Schema & Data-Quality Profiling]
-    C --> D[Outlier & Trend Analysis]
-    D --> E[Segmentation Engine]
-    E --> F[Analytics API Layer]
-    F --> G[Interactive Frontend Dashboard]
-    G --> H[KPI Cards]
-    G --> I[Charts & Trends]
-    G --> J[Data Quality Report]
+flowchart LR
+    A[📂 Upload Network Logs] --> B[⚙️ Backend Processing]
+    B --> C[📋 Schema Profiling]
+    B --> D[🧹 Missing Value Analysis]
+    B --> E[🚨 Outlier Detection]
+    B --> F[📈 Trend Analysis]
+    B --> G[🌐 Traffic Segmentation]
+    G --> H[📊 Interactive Dashboard]
+    H --> I[✨ Animated KPI Cards]
+    H --> J[📈 Live Charts]
+    H --> K[📑 Analytics Reports]
 ```
 
 ---
@@ -272,6 +315,27 @@ NetInsight can help SOC and network analytics teams:
 
 ---
 
+## ⭐ Why NetInsight?
+
+NetInsight transforms raw network log datasets into meaningful security insights through a reproducible data analysis workflow. The platform combines modern frontend design, backend analytics, and interactive visualizations to help Security Operations Center (SOC) teams understand network behavior without relying on predictive machine learning.
+
+### 🔥 Highlights
+
+- 🛡️ Cybersecurity Analytics Dashboard
+- 📂 CSV Upload & Live Processing
+- 📊 Schema Profiling
+- 📈 Trend Analysis
+- 🚨 Statistical Outlier Detection
+- 🌐 Protocol & IP Segmentation
+- 📋 Data Quality Assessment
+- ⚡ RESTful API Integration
+- 🎨 Smooth Animations
+- 🌊 Parallax Scrolling
+- 📱 Responsive Design
+- 🚀 Production-Ready Architecture
+
+---
+
 ## 🔮 Future Improvements
 
 Planned improvements:
@@ -295,23 +359,14 @@ This project is created for educational and portfolio purposes. It is an **EDA-o
 
 ## 👨‍💻 Author
 
-**Pragyan Singh**
-B.Tech ECSE 
-Aspiring Engineer
+**Pratyaksh Srivastava**
+B.Tech CSE — AI/ML
+Aspiring AI/ML Engineer
 
-GitHub: [Pragyan2428]([(https://github.com/Pragyan2428/))
+GitHub: [Prishu-04](https://github.com/Prishu-04)
 
 ---
 
-## ⭐ Why This Project Stands Out
-
-NetInsight goes beyond a simple chart dashboard. It combines:
-
-* Security-domain data understanding
-* Rigorous EDA without relying on predictive shortcuts
-* Node.js/Express.js backend engineering
-* Interactive, animated frontend design
-* Reproducible, documented data-profiling workflow
-* API-based full-stack architecture
-
-It demonstrates the ability to build a transparent, analyst-first data workflow — the kind of foundational tool SOC teams need before any detection model is ever trained.
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=180&section=footer&color=0:141E30,100:243B55"/>
+</p>
