@@ -295,11 +295,11 @@ This project is created for educational and portfolio purposes. It is an **EDA-o
 
 ## 👨‍💻 Author
 
-**Pratyaksh Srivastava**
-B.Tech CSE — AI/ML
-Aspiring AI/ML Engineer
+**Pragyan Singh**
+B.Tech ECSE 
+Aspiring Engineer
 
-GitHub: [Prishu-04](https://github.com/Prishu-04)
+GitHub: [Pragyan2428]([(https://github.com/Pragyan2428/))
 
 ---
 
