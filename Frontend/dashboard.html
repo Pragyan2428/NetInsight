@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NetInsight — Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background-color: #0B0F19; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(54,188,247,0.25); border-radius: 4px; }
+</style>
+</head>
+<body class="min-h-screen" style="background-color: #0B0F19">
+
+<nav class="flex items-center justify-between px-16 py-4 w-full border-b sticky top-0 z-50" style="background-color: rgba(11,15,25,0.92); backdrop-filter: blur(16px); border-color: rgba(54,188,247,0.15)">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: #36BCF7">
+      <img class="w-4 h-4" style="width: 20px; height: 20px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=network&size=20&variant=regular" alt="network" />
+    </div>
+    <span class="text-lg font-bold tracking-tight text-white">Net<span style="color:#36BCF7">Insight</span></span>
+  </div>
+  <div class="flex items-center gap-8">
+    <a class="text-sm font-medium text-slate-400" href="index.html">Home</a>
+    <a class="text-sm font-medium text-slate-400" href="features.html">Features</a>
+    <a class="text-sm font-medium" style="color:#36BCF7" href="dashboard.html">Dashboard</a>
+    <a class="text-sm font-medium text-slate-400" href="api-docs.html">API Docs</a>
+    <a class="text-sm font-medium text-slate-400" href="about.html">About</a>
+  </div>
+  <button class="px-5 py-2 rounded-lg text-sm font-semibold" style="background-color:#36BCF7; color:#0B0F19">Upload Dataset</button>
+</nav>
+
+<div class="flex w-full" style="min-height: calc(100vh - 73px)">
+
+  <!-- Sidebar -->
+  <aside class="flex flex-col gap-1 w-60 p-5 border-r shrink-0" style="border-color: rgba(54,188,247,0.12)">
+    <span class="text-xs font-semibold uppercase tracking-widest mb-2 px-3" style="color:#6B8599">Analytics</span>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg" style="background-color: rgba(54,188,247,0.12)">
+      <img class="w-4 h-4" style="color:#36BCF7;width:18px;height:18px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=layout-grid&size=18&variant=regular" alt="" />
+      <span class="text-sm font-semibold" style="color:#36BCF7">Overview</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5">
+      <img class="w-4 h-4" style="color:#6B8599;width:18px;height:18px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=table-2&size=18&variant=regular" alt="" />
+      <span class="text-sm" style="color:#8BA5BF">Schema</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5">
+      <img class="w-4 h-4" style="color:#6B8599;width:18px;height:18px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=shield-alert&size=18&variant=regular" alt="" />
+      <span class="text-sm" style="color:#8BA5BF">Data Quality</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5">
+      <img class="w-4 h-4" style="color:#6B8599;width:18px;height:18px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=activity&size=18&variant=regular" alt="" />
+      <span class="text-sm" style="color:#8BA5BF">Outliers</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5">
+      <img class="w-4 h-4" style="color:#6B8599;width:18px;height:18px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=trending-up&size=18&variant=regular" alt="" />
+      <span class="text-sm" style="color:#8BA5BF">Trends</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5">
+      <img class="w-4 h-4" style="color:#6B8599;width:18px;height:18px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=network&size=18&variant=regular" alt="" />
+      <span class="text-sm" style="color:#8BA5BF">Segments</span>
+    </a>
+
+    <div class="mt-auto flex flex-col gap-2 p-4 rounded-xl border" style="background-color: rgba(54,188,247,0.06); border-color: rgba(54,188,247,0.15)">
+      <span class="text-xs font-semibold" style="color:#36BCF7">Current Dataset</span>
+      <span class="text-xs" style="color:#6B8599">fw_export_july02.csv</span>
+      <span class="text-xs" style="color:#6B8599">48,204 rows · 3.2MB</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex flex-col gap-6 p-8 grow">
+
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white">Overview</h1>
+        <p class="text-sm" style="color:#6B8599">Live analytics for the currently loaded dataset</p>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full border" style="background-color: rgba(0,229,255,0.08); border-color: rgba(0,229,255,0.2)">
+        <div class="w-1.5 h-1.5 rounded-full" style="background-color:#00E5FF"></div>
+        <span class="text-xs font-medium" style="color:#00E5FF">Analysis Complete</span>
+      </div>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="grid gap-4" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="flex flex-col gap-2 p-5 rounded-xl border" style="background-color:#0D1420; border-color: rgba(54,188,247,0.15)">
+        <span class="text-xs uppercase tracking-widest" style="color:#6B8599">Total Records</span>
+        <span class="text-3xl font-extrabold text-white">48,204</span>
+        <span class="text-xs" style="color:#00E5FF">↑ 4.1% vs last upload</span>
+      </div>
+      <div class="flex flex-col gap-2 p-5 rounded-xl border" style="background-color:#0D1420; border-color: rgba(255,179,71,0.15)">
+        <span class="text-xs uppercase tracking-widest" style="color:#6B8599">Missing Values</span>
+        <span class="text-3xl font-extrabold" style="color:#FFB347">3.2%</span>
+        <span class="text-xs" style="color:#6B8599">1,542 cells across 6 columns</span>
+      </div>
+      <div class="flex flex-col gap-2 p-5 rounded-xl border" style="background-color:#0D1420; border-color: rgba(0,229,255,0.15)">
+        <span class="text-xs uppercase tracking-widest" style="color:#6B8599">Duplicate Rows</span>
+        <span class="text-3xl font-extrabold" style="color:#00E5FF">142</span>
+        <span class="text-xs" style="color:#6B8599">0.3% of total records</span>
+      </div>
+      <div class="flex flex-col gap-2 p-5 rounded-xl border" style="background-color:#0D1420; border-color: rgba(255,77,77,0.15)">
+        <span class="text-xs uppercase tracking-widest" style="color:#6B8599">Outliers Flagged</span>
+        <span class="text-3xl font-extrabold" style="color:#FF4D4D">47</span>
+        <span class="text-xs" style="color:#6B8599">IQR method, 1.5x threshold</span>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="flex gap-5" style="height: 280px">
+      <div class="flex flex-col gap-3 p-5 rounded-xl border grow" style="background-color:#0D1420; border-color: rgba(54,188,247,0.15)">
+        <span class="text-sm font-semibold text-white">Traffic Volume — Last 24h</span>
+        <div class="flex items-end gap-1 grow" id="trend-chart"></div>
+      </div>
+      <div class="flex flex-col gap-3 p-5 rounded-xl border w-80 shrink-0" style="background-color:#0D1420; border-color: rgba(54,188,247,0.15)">
+        <span class="text-sm font-semibold text-white">Protocol Segmentation</span>
+        <div class="flex flex-col gap-3 mt-2">
+          <div class="flex items-center justify-between text-xs">
+            <span style="color:#8BA5BF">TCP</span><span style="color:#36BCF7">62%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full" style="background-color: rgba(255,255,255,0.06)"><div class="h-1.5 rounded-full" style="width:62%; background-color:#36BCF7"></div></div>
+          <div class="flex items-center justify-between text-xs">
+            <span style="color:#8BA5BF">UDP</span><span style="color:#00E5FF">28%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full" style="background-color: rgba(255,255,255,0.06)"><div class="h-1.5 rounded-full" style="width:28%; background-color:#00E5FF"></div></div>
+          <div class="flex items-center justify-between text-xs">
+            <span style="color:#8BA5BF">ICMP</span><span style="color:#FFB347">10%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full" style="background-color: rgba(255,255,255,0.06)"><div class="h-1.5 rounded-full" style="width:10%; background-color:#FFB347"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schema table -->
+    <div class="flex flex-col gap-3 p-5 rounded-xl border" style="background-color:#0D1420; border-color: rgba(54,188,247,0.15)">
+      <span class="text-sm font-semibold text-white">Schema Profile</span>
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr style="color:#6B8599">
+            <th class="py-2 font-medium">Column</th>
+            <th class="py-2 font-medium">Type</th>
+            <th class="py-2 font-medium">Nulls</th>
+            <th class="py-2 font-medium">Unique</th>
+            <th class="py-2 font-medium">Status</th>
+          </tr>
+        </thead>
+        <tbody style="color:#B8C5D6">
+          <tr class="border-t" style="border-color: rgba(255,255,255,0.06)">
+            <td class="py-2.5 font-mono text-xs">src_ip</td><td class="py-2.5">string</td><td class="py-2.5">0.1%</td><td class="py-2.5">8,204</td>
+            <td class="py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background-color: rgba(0,229,255,0.12); color:#00E5FF">Clean</span></td>
+          </tr>
+          <tr class="border-t" style="border-color: rgba(255,255,255,0.06)">
+            <td class="py-2.5 font-mono text-xs">dst_port</td><td class="py-2.5">integer</td><td class="py-2.5">0.0%</td><td class="py-2.5">312</td>
+            <td class="py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background-color: rgba(0,229,255,0.12); color:#00E5FF">Clean</span></td>
+          </tr>
+          <tr class="border-t" style="border-color: rgba(255,255,255,0.06)">
+            <td class="py-2.5 font-mono text-xs">bytes_transferred</td><td class="py-2.5">integer</td><td class="py-2.5">4.7%</td><td class="py-2.5">31,904</td>
+            <td class="py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background-color: rgba(255,179,71,0.12); color:#FFB347">Missing</span></td>
+          </tr>
+          <tr class="border-t" style="border-color: rgba(255,255,255,0.06)">
+            <td class="py-2.5 font-mono text-xs">session_duration</td><td class="py-2.5">float</td><td class="py-2.5">2.1%</td><td class="py-2.5">18,442</td>
+            <td class="py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background-color: rgba(255,77,77,0.12); color:#FF4D4D">Outliers</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  var chart = document.getElementById('trend-chart');
+  var heights = [30,55,40,70,60,85,50,65,45,90,55,75,40,60,80,50,70,35,65,55,48,62,58,72,66,80];
+  heights.forEach(function (h) {
+    var bar = document.createElement('div');
+    bar.style.height = h + '%';
+    bar.style.flex = '1';
+    bar.style.borderRadius = '2px 2px 0 0';
+    bar.style.background = 'linear-gradient(to top, #36BCF7, rgba(54,188,247,0.1))';
+    chart.appendChild(bar);
+  });
+</script>
+</body>
+</html>

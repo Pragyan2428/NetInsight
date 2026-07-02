@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NetInsight — About</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:'Inter',system-ui,sans-serif;background-color:#0B0F19}</style>
+</head>
+<body style="background-color:#0B0F19">
+
+<nav class="flex items-center justify-between px-16 py-4 w-full border-b sticky top-0 z-50" style="background-color: rgba(11,15,25,0.92); backdrop-filter: blur(16px); border-color: rgba(54,188,247,0.15)">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: #36BCF7">
+      <img class="w-4 h-4" style="width: 20px; height: 20px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=network&size=20&variant=regular" alt="" />
+    </div>
+    <span class="text-lg font-bold tracking-tight text-white">Net<span style="color:#36BCF7">Insight</span></span>
+  </div>
+  <div class="flex items-center gap-8">
+    <a class="text-sm font-medium text-slate-400" href="index.html">Home</a>
+    <a class="text-sm font-medium text-slate-400" href="features.html">Features</a>
+    <a class="text-sm font-medium text-slate-400" href="dashboard.html">Dashboard</a>
+    <a class="text-sm font-medium text-slate-400" href="api-docs.html">API Docs</a>
+    <a class="text-sm font-medium" style="color:#36BCF7" href="about.html">About</a>
+  </div>
+  <a href="https://github.com/Pragyan2428/NetInsight" target="_blank" class="px-5 py-2 rounded-lg text-sm font-semibold border" style="border-color: rgba(54,188,247,0.3); color:#fff">GitHub</a>
+</nav>
+
+<section class="flex flex-col items-center px-16 py-24 gap-6 text-center max-w-3xl mx-auto">
+  <span class="text-xs font-semibold uppercase tracking-widest" style="color:#36BCF7">About the Project</span>
+  <h1 class="text-4xl font-extrabold text-white leading-tight">Built for Analysts, Not for Black Boxes</h1>
+  <p class="text-base leading-relaxed" style="color:#8BA5BF">NetInsight started from a simple frustration: most "AI-powered" security tools hand analysts a risk score with no explanation. NetInsight takes the opposite approach — a reproducible, fully transparent exploratory data analysis workflow that surfaces schema issues, data quality gaps, statistical outliers, traffic trends, and segmentation, so a human analyst can make the final call with full context, not a black-box verdict.</p>
+</section>
+
+<section class="flex flex-col gap-6 px-16 pb-16 max-w-3xl mx-auto">
+  <div class="flex flex-col gap-4 p-8 rounded-2xl border" style="background-color:#0D1420; border-color: rgba(54,188,247,0.15)">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-extrabold" style="background-color: rgba(54,188,247,0.15); color:#36BCF7">NX</div>
+      <div>
+        <h3 class="text-lg font-bold text-white">Built by Nexsus</h3>
+        <p class="text-sm" style="color:#6B8599">B.Tech CSE — AI/ML</p>
+      </div>
+    </div>
+    <p class="text-sm" style="color:#8BA5BF">NetInsight is a full-stack portfolio project combining security-domain data understanding with practical backend engineering — Node.js, Express.js, and a hand-built EDA pipeline behind an interactive dashboard.</p>
+    <div class="flex gap-3 mt-2">
+      <a href="https://github.com/Pragyan2428/NetInsight" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border" style="border-color: rgba(54,188,247,0.3); color:#fff">
+        <img class="w-4 h-4" style="width:16px;height:16px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=github&size=16&variant=regular" alt="" />
+        View Repository
+      </a>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3 p-6 rounded-2xl border" style="background-color: rgba(255,179,71,0.06); border-color: rgba(255,179,71,0.25)">
+    <div class="flex items-center gap-2">
+      <img class="w-5 h-5" style="color:#FFB347;width:20px;height:20px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=shield-alert&size=20&variant=regular" alt="" />
+      <h3 class="text-sm font-bold" style="color:#FFB347">Responsible Use</h3>
+    </div>
+    <p class="text-sm leading-relaxed" style="color:#B8C5D6">This project is created for educational and portfolio purposes. It is an EDA-only tool and does not perform predictive threat detection or classification. In real SOC environments, network security analytics systems must follow strict privacy, security, validation, and compliance standards before being used operationally.</p>
+  </div>
+</section>
+
+</body>
+</html>

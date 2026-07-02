@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NetInsight — API Docs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:'Inter',system-ui,sans-serif;background-color:#0B0F19}
+pre{white-space:pre-wrap}</style>
+</head>
+<body style="background-color:#0B0F19">
+
+<nav class="flex items-center justify-between px-16 py-4 w-full border-b sticky top-0 z-50" style="background-color: rgba(11,15,25,0.92); backdrop-filter: blur(16px); border-color: rgba(54,188,247,0.15)">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: #36BCF7">
+      <img class="w-4 h-4" style="width: 20px; height: 20px" src="https://efecto.app/api/v1/design/icons/svg?library=lucide&name=network&size=20&variant=regular" alt="" />
+    </div>
+    <span class="text-lg font-bold tracking-tight text-white">Net<span style="color:#36BCF7">Insight</span></span>
+  </div>
+  <div class="flex items-center gap-8">
+    <a class="text-sm font-medium text-slate-400" href="index.html">Home</a>
+    <a class="text-sm font-medium text-slate-400" href="features.html">Features</a>
+    <a class="text-sm font-medium text-slate-400" href="dashboard.html">Dashboard</a>
+    <a class="text-sm font-medium" style="color:#36BCF7" href="api-docs.html">API Docs</a>
+    <a class="text-sm font-medium text-slate-400" href="about.html">About</a>
+  </div>
+  <a href="https://github.com/Pragyan2428/NetInsight" target="_blank" class="px-5 py-2 rounded-lg text-sm font-semibold border" style="border-color: rgba(54,188,247,0.3); color:#fff">GitHub</a>
+</nav>
+
+<div class="flex w-full" style="min-height: calc(100vh - 73px)">
+
+  <aside class="flex flex-col gap-1 w-64 p-6 border-r shrink-0" style="border-color: rgba(54,188,247,0.12)">
+    <span class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#6B8599">Endpoints</span>
+    <a href="#root" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /</a>
+    <a href="#upload" class="px-3 py-2 rounded-lg text-sm" style="background-color: rgba(54,188,247,0.1); color:#36BCF7">POST /api/upload</a>
+    <a href="#schema" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /api/schema</a>
+    <a href="#quality" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /api/quality</a>
+    <a href="#outliers" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /api/outliers</a>
+    <a href="#trends" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /api/trends</a>
+    <a href="#segments" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /api/segments</a>
+    <a href="#summary" class="px-3 py-2 rounded-lg text-sm" style="color:#8BA5BF">GET /api/summary</a>
+  </aside>
+
+  <main class="flex flex-col gap-10 p-10 grow max-w-3xl">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-widest" style="color:#36BCF7">API Reference</span>
+      <h1 class="text-3xl font-extrabold text-white mt-2">NetInsight REST API</h1>
+      <p class="text-sm mt-2" style="color:#8BA5BF">All endpoints return JSON. Base URL: <code style="color:#36BCF7">http://localhost:3000</code></p>
+    </div>
+
+    <div id="root" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Serves the dashboard frontend.</p>
+    </div>
+
+    <div id="upload" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(255,179,71,0.15); color:#FFB347">POST</span>
+        <span class="font-mono text-sm text-white">/api/upload</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Uploads a network log CSV for processing. Accepts multipart/form-data.</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#B8C5D6">curl -X POST http://localhost:3000/api/upload \
+  -F "file=@fw_log.csv"</pre>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{
+  "status": "ok",
+  "rows": 48204,
+  "columns": 12
+}</pre>
+    </div>
+
+    <div id="schema" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/api/schema</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Returns the detected schema and inferred column types.</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{
+  "src_ip": "string",
+  "dst_port": "integer",
+  "bytes_transferred": "integer"
+}</pre>
+    </div>
+
+    <div id="quality" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/api/quality</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Returns missing-value and duplicate-record report per column.</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{
+  "bytes_transferred": { "nullRate": 0.047 },
+  "duplicates": 142
+}</pre>
+    </div>
+
+    <div id="outliers" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/api/outliers</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Returns detected outliers per numeric column (IQR method).</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{ "method": "IQR", "flagged": 47 }</pre>
+    </div>
+
+    <div id="trends" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/api/trends</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Returns time-based traffic trend data for a given window.</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{ "window": "24h", "points": [12, 18, 9, ...] }</pre>
+    </div>
+
+    <div id="segments" class="flex flex-col gap-3 pb-8 border-b" style="border-color: rgba(255,255,255,0.06)">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/api/segments</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Returns segmented data by protocol, IP, or other categorical field.</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{ "TCP": 62, "UDP": 28, "ICMP": 10 }</pre>
+    </div>
+
+    <div id="summary" class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: rgba(0,229,255,0.15); color:#00E5FF">GET</span>
+        <span class="font-mono text-sm text-white">/api/summary</span>
+      </div>
+      <p class="text-sm" style="color:#8BA5BF">Returns overall dashboard KPI values.</p>
+      <pre class="p-4 rounded-xl font-mono text-xs" style="background-color:#080D16; border: 1px solid rgba(255,255,255,0.08); color:#4ADE80">{
+  "totalRecords": 48204,
+  "missingPct": 3.2,
+  "duplicates": 142,
+  "outliers": 47
+}</pre>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
