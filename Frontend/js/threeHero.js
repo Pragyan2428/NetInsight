@@ -82,6 +82,26 @@ if (canvas) {
     scene.add(atmosphere);
 
     //----------------------------------
+    // Outer Glow
+    //----------------------------------
+
+    const glow = new THREE.Mesh(
+
+        new THREE.SphereGeometry(2.15, 64, 64),
+
+        new THREE.MeshBasicMaterial({
+
+            color: 0x00cfff,
+            transparent: true,
+            opacity: 0.08,
+            side: THREE.BackSide
+
+        })
+
+    );
+
+    scene.add(glow);
+    //----------------------------------
     // Lights
     //----------------------------------
 
@@ -148,6 +168,29 @@ if (canvas) {
     scene.add(starField);
 
     //----------------------------------
+    // Pulse Ring
+    //----------------------------------
+
+    const ring = new THREE.Mesh(
+
+        new THREE.RingGeometry(2.05, 2.08, 64),
+
+        new THREE.MeshBasicMaterial({
+
+            color: 0x00ffff,
+            transparent: true,
+            opacity: 0.5,
+            side: THREE.DoubleSide
+
+        })
+
+    );
+
+    ring.rotation.x = Math.PI / 2;
+
+    scene.add(ring);
+
+    //----------------------------------
     // Network Nodes
     //----------------------------------
 
@@ -211,9 +254,9 @@ if (canvas) {
     });
 
     const connections = [];
-    
-    const connectionsLines = [];
-    
+
+    const connectionLines = [];
+
 
     for (let i = 0; i < 100; i++) {
 
@@ -245,7 +288,6 @@ if (canvas) {
             endPos
 
         );
-
         const points = curve.getPoints(40);
 
         const geometry = new THREE.BufferGeometry().setFromPoints(points);
@@ -260,9 +302,7 @@ if (canvas) {
         globe.add(line);
 
         connections.push({
-
             curve
-
         });
 
     }
@@ -333,96 +373,91 @@ if (canvas) {
 
         requestAnimationFrame(animate);
 
-        globe.rotation.y += 0.002;
-
-        globe.rotation.x += 0.0005;
+        // Globe rotation
+        globe.rotation.y += 0.0012;
+        globe.rotation.x =
+            Math.sin(Date.now() * 0.0003) * 0.08;
 
         atmosphere.rotation.y += 0.002;
+        glow.rotation.y += 0.0015;
 
+        glow.material.opacity =
+            0.07 +
+            Math.sin(Date.now() * 0.001) * 0.02;
         starField.rotation.y += 0.0003;
 
+        // Camera movement
+        camera.position.x += (mouseX * 1.2 - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY * 1.2 - camera.position.y) * 0.05;
+        camera.lookAt(scene.position);
+
+        // Stars
+        starsMaterial.opacity =
+            0.55 +
+            Math.sin(Date.now() * 0.0007) * 0.15;
+
+        // Connection glow
         connectionLines.forEach((line, index) => {
 
             line.material.opacity =
-                0.2 +
-                Math.sin(Date.now() * 0.002 + index) * 0.15;
+                0.15 +
+                0.25 *
+                Math.abs(Math.sin(Date.now() * 0.0015 + index));
 
         });
 
+        // Pulsing nodes
         nodes.forEach((node, i) => {
 
             nodeScales[i] += 0.05;
 
-            const s = 1 + Math.sin(nodeScales[i]) * 0.35;
+            const s =
+                1 +
+                Math.sin(nodeScales[i]) * 0.35;
 
             node.scale.set(s, s, s);
 
         });
-        //----------------------------------
-        // Animate Packets
-        //----------------------------------
 
+        // Flying packets
         packets.forEach(packet => {
 
             packet.userData.t += 0.003;
 
-            if (packet.userData.t > 1) {
-
+            if (packet.userData.t > 1)
                 packet.userData.t = 0;
 
-            }
-
-            const pos = packet.userData.curve.getPoint(
-
-                packet.userData.t
-
+            packet.position.copy(
+                packet.userData.curve.getPoint(packet.userData.t)
             );
+            const scale =
+                1 +
+                Math.sin(Date.now() * 0.01 + packet.userData.t * 20) * 0.4;
 
-            packet.position.copy(pos);
-
+            packet.scale.set(scale, scale, scale);
         });
 
-        camera.position.x += (mouseX * 1.2 - camera.position.x) * 0.05;
-        camera.position.y += (-mouseY * 1.2 - camera.position.y) * 0.05;
+        // Pulse ring
+        ring.scale.multiplyScalar(1.003);
 
-        camera.lookAt(scene.position);
+        ring.material.opacity *= 0.985;
+
+        if (ring.scale.x > 1.5) {
+
+            ring.scale.set(1, 1, 1);
+
+            ring.material.opacity = 0.5;
+
+        }
 
         renderer.render(scene, camera);
 
-        starsMaterial.opacity =
-            0.6 + Math.sin(Date.now() * 0.001) * 0.2;
+        globe.position.y =
+            Math.sin(Date.now() * 0.0008) * 0.08;
 
-        const ring = new THREE.Mesh(
+        atmosphere.position.y = globe.position.y;
 
-            new THREE.RingGeometry(2.05, 2.08, 64),
-
-            new THREE.MeshBasicMaterial({
-
-                color: 0x00ffff,
-                transparent: true,
-                opacity: 0.5,
-                side: THREE.DoubleSide
-
-            })
-
-        );
-
-        ring.rotation.x = Math.PI / 2;
-
-        scene.add(ring);
-
-        ring.scale.x += 0.004;
-ring.scale.y += 0.004;
-
-ring.material.opacity -= 0.002;
-
-if (ring.material.opacity <= 0) {
-
-    ring.scale.set(1, 1, 1);
-
-    ring.material.opacity = 0.5;
-
-}
+        glow.position.y = globe.position.y;
     }
 
     animate();
