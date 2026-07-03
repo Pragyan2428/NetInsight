@@ -14,11 +14,11 @@ window.onload = async () => {
 
     await loadComponent("navbar", "components/navbar.html");
     await loadComponent("hero", "components/hero.html");
-
+    const threeScript = document.createElement("script");
+    threeScript.src = "js/threeHero.js";
+    document.body.appendChild(threeScript);
     // Load hero animation AFTER hero exists
-    const heroScript = document.createElement("script");
-    heroScript.src = "js/hero.js";
-    document.body.appendChild(heroScript);
+
 
     await loadComponent("technologies", "components/technologies.html");
     await loadComponent("problem", "components/problem.html");
