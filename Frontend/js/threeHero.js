@@ -32,31 +32,151 @@ if (canvas) {
         canvas.clientWidth,
         canvas.clientHeight
     );
-
     //----------------------------------
-    // Globe
+    // Earth Texture
     //----------------------------------
 
-    const globe = new THREE.Mesh(
+    const textureLoader = new THREE.TextureLoader();
 
-        new THREE.SphereGeometry(2, 64, 64),
+    const earthTexture =
+        textureLoader.load(
+            "assets/textures/earth_atmos_2048.jpg"
+        );
 
-        new THREE.MeshStandardMaterial({
+    const normalTexture =
+        textureLoader.load(
+            "assets/textures/earth_normal_2048.jpg"
+        );
 
-            color: 0x36BCF7,
+    const specularTexture =
+        textureLoader.load(
+            "assets/textures/earth_specular_2048.jpg"
+        );
+    //----------------------------------
+    // Earth
+    //----------------------------------
 
-            wireframe: true,
+    const earth = new THREE.Mesh(
 
-            transparent: true,
+        new THREE.SphereGeometry(1.99, 64, 64),
 
-            opacity: 0.35
+        new THREE.MeshPhongMaterial({
+
+            map: earthTexture,
+
+            normalMap: normalTexture,
+
+            specularMap: specularTexture,
+
+            shininess: 15
 
         })
 
     );
 
+    scene.add(earth);
+    //----------------------------------
+    // Globe
+    //----------------------------------
+
+    const globeMaterial = new THREE.ShaderMaterial({
+
+        transparent: true,
+
+        uniforms: {
+
+            time: { value: 0 }
+
+        },
+
+        vertexShader: `
+
+        varying vec2 vUv;
+
+        varying vec3 vNormal;
+
+        void main(){
+
+            vUv = uv;
+
+            vNormal = normalize(normalMatrix * normal);
+
+            gl_Position =
+                projectionMatrix *
+                modelViewMatrix *
+                vec4(position,1.0);
+
+        }
+
+    `,
+
+        fragmentShader: `
+
+        uniform float time;
+
+        varying vec2 vUv;
+
+        varying vec3 vNormal;
+
+        void main(){
+
+            float scan =
+                sin(vUv.y*140.0-time*4.0)*0.5+0.5;
+
+            float glow =
+                pow(1.0-abs(vNormal.z),3.0);
+
+            vec3 color =
+                vec3(0.05,0.75,1.0);
+
+            color += glow*0.8;
+
+            color += scan*0.25;
+
+            gl_FragColor =
+                vec4(color,0.35);
+
+        }
+
+    `
+
+    });
+
+    const globe = new THREE.Mesh(
+
+        new THREE.SphereGeometry(2, 64, 64),
+
+        globeMaterial
+
+    );
+
     scene.add(globe);
 
+    //----------------------------------
+    // Hex Grid Overlay
+    //----------------------------------
+
+    const grid = new THREE.Mesh(
+
+        new THREE.SphereGeometry(2.01, 64, 64),
+
+        new THREE.MeshBasicMaterial({
+
+            color: 0x4FDFFF,
+
+            wireframe: true,
+
+            transparent: true,
+
+            opacity: 0.06,
+
+            blending: THREE.AdditiveBlending
+
+        })
+
+    );
+
+    scene.add(grid);
     //----------------------------------
     // Atmosphere
     //----------------------------------
@@ -71,7 +191,7 @@ if (canvas) {
 
             transparent: true,
 
-            opacity: 0.08,
+            opacity: 0.15,
 
             side: THREE.BackSide
 
@@ -93,7 +213,7 @@ if (canvas) {
 
             color: 0x00cfff,
             transparent: true,
-            opacity: 0.08,
+            opacity: 0.16,
             side: THREE.BackSide
 
         })
@@ -107,7 +227,7 @@ if (canvas) {
 
     const light1 = new THREE.PointLight(
         0xffffff,
-        2
+        4
     );
 
     light1.position.set(5, 5, 5);
@@ -116,13 +236,22 @@ if (canvas) {
 
     const light2 = new THREE.PointLight(
         0x36BCF7,
-        1
+        2
     );
 
     light2.position.set(-5, -5, 5);
 
     scene.add(light2);
 
+
+    const rimLight = new THREE.DirectionalLight(
+        0x66ddff,
+        1.8
+    );
+
+    rimLight.position.set(-8, 3, -5);
+
+    scene.add(rimLight);
     //----------------------------------
     // Stars
     //----------------------------------
@@ -168,6 +297,87 @@ if (canvas) {
     scene.add(starField);
 
     //----------------------------------
+    // Nebula Background
+    //----------------------------------
+
+    const nebula = new THREE.Mesh(
+
+        new THREE.PlaneGeometry(40, 40),
+
+        new THREE.MeshBasicMaterial({
+
+            color: 0x0a3b6f,
+
+            transparent: true,
+
+            opacity: 0.18,
+
+            depthWrite: false
+
+        })
+
+    );
+
+    nebula.position.z = -20;
+
+    scene.add(nebula);
+    //----------------------------------
+    // Floating Particles
+    //----------------------------------
+
+    const dustGeometry = new THREE.BufferGeometry();
+
+    const dustVertices = [];
+
+    for (let i = 0; i < 1200; i++) {
+
+        dustVertices.push(
+
+            (Math.random() - 0.5) * 16,
+
+            (Math.random() - 0.5) * 16,
+
+            (Math.random() - 0.5) * 16
+
+        );
+
+    }
+
+    dustGeometry.setAttribute(
+
+        "position",
+
+        new THREE.Float32BufferAttribute(dustVertices, 3)
+
+    );
+
+    const dustMaterial = new THREE.PointsMaterial({
+
+        color: 0xffffff,
+
+        size: 0.015,
+
+        transparent: true,
+
+        opacity: 0.35,
+
+        blending: THREE.AdditiveBlending,
+
+        depthWrite: false
+
+    });
+
+    const dust = new THREE.Points(
+
+        dustGeometry,
+
+        dustMaterial
+
+    );
+
+    scene.add(dust);
+
+    //----------------------------------
     // Pulse Ring
     //----------------------------------
 
@@ -177,7 +387,7 @@ if (canvas) {
 
         new THREE.MeshBasicMaterial({
 
-            color: 0x00ffff,
+            color: 0xffffff,
             transparent: true,
             opacity: 0.5,
             side: THREE.DoubleSide
@@ -245,11 +455,10 @@ if (canvas) {
 
     const lineMaterial = new THREE.LineBasicMaterial({
 
-        color: 0x36BCF7,
-
+        color: 0x6FEFFF,
         transparent: true,
-
-        opacity: 0.38
+        opacity: 0.18,
+        blending: THREE.AdditiveBlending
 
     });
 
@@ -302,7 +511,11 @@ if (canvas) {
         globe.add(line);
 
         connections.push({
-            curve
+
+            curve,
+
+            line
+
         });
 
     }
@@ -312,33 +525,31 @@ if (canvas) {
     //----------------------------------
 
     const packets = [];
-
-    const packetGeometry = new THREE.SphereGeometry(
-        0.03,
-        12,
-        12
-    );
+    const trails = [];
+    const packetGeometry =
+        new THREE.SphereGeometry(0.02, 10, 10);
 
     const packetMaterial = new THREE.MeshBasicMaterial({
 
-        color: 0x00ffff
+        color: 0xffffff,
+
+        transparent: true,
+
+        opacity: 0.95,
+
+        blending: THREE.AdditiveBlending
 
     });
-
     connections.forEach(connection => {
 
         const packet = new THREE.Mesh(
-
             packetGeometry,
-
             packetMaterial
-
         );
 
         packet.userData = {
 
             curve: connection.curve,
-
             t: Math.random()
 
         };
@@ -346,6 +557,41 @@ if (canvas) {
         globe.add(packet);
 
         packets.push(packet);
+
+        // Trail
+
+        const trailGeometry = new THREE.BufferGeometry();
+
+        const positions = new Float32Array(60);
+
+        trailGeometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(positions, 3)
+        );
+
+        const trailMaterial =
+            new THREE.LineBasicMaterial({
+
+                color: 0x00ffff,
+
+                transparent: true,
+
+                opacity: 0.45,
+
+                blending: THREE.AdditiveBlending
+
+            });
+
+        const trail = new THREE.Line(
+            trailGeometry,
+            trailMaterial
+        );
+
+        trail.userData.positions = positions;
+
+        globe.add(trail);
+
+        trails.push(trail);
 
     });
 
@@ -374,7 +620,11 @@ if (canvas) {
         requestAnimationFrame(animate);
 
         // Globe rotation
+        earth.rotation.y += 0.0012;
         globe.rotation.y += 0.0012;
+        grid.rotation.y += 0.0018;
+        grid.rotation.x += 0.00025;
+        globeMaterial.uniforms.time.value += 0.02;
         globe.rotation.x =
             Math.sin(Date.now() * 0.0003) * 0.08;
 
@@ -384,25 +634,83 @@ if (canvas) {
         glow.material.opacity =
             0.07 +
             Math.sin(Date.now() * 0.001) * 0.02;
+        grid.material.opacity =
+            0.04 +
+            Math.abs(Math.sin(Date.now() * 0.0015)) * 0.04;
         starField.rotation.y += 0.0003;
+
+        nebula.rotation.z += 0.00008;
+
+        nebula.material.opacity =
+            0.15 +
+            Math.sin(Date.now() * 0.00025) * 0.03;
+        dust.rotation.y += 0.0006;
+
+        dust.rotation.x += 0.0002;
 
         // Camera movement
         camera.position.x += (mouseX * 1.2 - camera.position.x) * 0.05;
         camera.position.y += (-mouseY * 1.2 - camera.position.y) * 0.05;
         camera.lookAt(scene.position);
+        globe.rotation.y +=
+            (mouseX * 0.3 - globe.rotation.y) * 0.02;
 
+        globe.rotation.x +=
+            (-mouseY * 0.15 - globe.rotation.x) * 0.02;
         // Stars
         starsMaterial.opacity =
             0.55 +
-            Math.sin(Date.now() * 0.0007) * 0.15;
+            Math.abs(Math.sin(Date.now() * 0.0005)) * 0.25;
 
+
+        dustMaterial.opacity =
+            0.20 +
+            Math.abs(Math.sin(Date.now() * 0.0008)) * 0.15;
         // Connection glow
+        const time = Date.now() * 0.002;
+
         connectionLines.forEach((line, index) => {
 
+            if (Math.random() < 0.01) {
+
+                const index =
+                    Math.floor(Math.random() * connections.length);
+
+                const start =
+                    nodes[Math.floor(Math.random() * nodes.length)];
+
+                const end =
+                    nodes[Math.floor(Math.random() * nodes.length)];
+
+                const startPos = start.position.clone();
+
+                const endPos = end.position.clone();
+
+                const mid = startPos.clone()
+                    .add(endPos)
+                    .multiplyScalar(0.5);
+
+                mid.normalize().multiplyScalar(2.8);
+
+                const curve = new THREE.QuadraticBezierCurve3(
+                    startPos,
+                    mid,
+                    endPos
+                );
+
+                connections[index].curve = curve;
+
+                const pts = curve.getPoints(40);
+
+                connections[index].line.geometry.dispose();
+
+                connections[index].line.geometry =
+                    new THREE.BufferGeometry().setFromPoints(pts);
+
+            }
             line.material.opacity =
-                0.15 +
-                0.25 *
-                Math.abs(Math.sin(Date.now() * 0.0015 + index));
+                0.08 +
+                Math.abs(Math.sin(time + index)) * 0.35;
 
         });
 
@@ -420,7 +728,7 @@ if (canvas) {
         });
 
         // Flying packets
-        packets.forEach(packet => {
+        packets.forEach((packet, i) => {
 
             packet.userData.t += 0.003;
 
@@ -430,11 +738,31 @@ if (canvas) {
             packet.position.copy(
                 packet.userData.curve.getPoint(packet.userData.t)
             );
-            const scale =
-                1 +
-                Math.sin(Date.now() * 0.01 + packet.userData.t * 20) * 0.4;
+            const trail = trails[i];
 
-            packet.scale.set(scale, scale, scale);
+            const positions =
+                trail.userData.positions;
+
+            for (let j = positions.length - 3; j >= 3; j -= 3) {
+
+                positions[j] = positions[j - 3];
+                positions[j + 1] = positions[j - 2];
+                positions[j + 2] = positions[j - 1];
+
+            }
+
+            positions[0] = packet.position.x;
+            positions[1] = packet.position.y;
+            positions[2] = packet.position.z;
+
+            trail.geometry.attributes.position.needsUpdate = true;
+            const pulse =
+                0.8 +
+                Math.abs(
+                    Math.sin(Date.now() * 0.008 + packet.userData.t * 15)
+                ) * 0.6;
+
+            packet.scale.setScalar(pulse);
         });
 
         // Pulse ring
@@ -450,14 +778,23 @@ if (canvas) {
 
         }
 
-        renderer.render(scene, camera);
 
-        globe.position.y =
+
+        const floatY =
             Math.sin(Date.now() * 0.0008) * 0.08;
+
+        earth.position.y = floatY;
+        globe.position.y = floatY;
+        atmosphere.position.y = floatY;
+        glow.position.y = floatY;
+        grid.position.y = floatY;
+        ring.position.y = floatY;
 
         atmosphere.position.y = globe.position.y;
 
         glow.position.y = globe.position.y;
+
+        renderer.render(scene, camera);
     }
 
     animate();
